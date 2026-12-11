@@ -1,0 +1,720 @@
+---
+/**
+ * Firehose: an AI news feed for marketers and creatives, curated by Cat.
+ *
+ * The page is a shell; the feed loads from /api/firehose, which serves the
+ * snapshot saved by the daily refresh. Curator controls appear
+ * after signing in at the bottom of the page.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import PulseBand from '../components/PulseBand.astro';
+import { SITE } from '../config';
+import { breadcrumbJsonLd } from '../utils/breadcrumbs';
+import { SOURCES, TOPICS, REFRESH_LABEL } from '../data/firehose';
+
+const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]);
+const newsletters = SOURCES.filter((s) => s.type === 'substack').length;
+const subreddits = SOURCES.filter((s) => s.type === 'reddit').length;
+const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => s.name);
+---
+
+<BaseLayout
+  title="Firehose: AI news for marketers and creatives | humAIn"
+  description="The AI stories that matter for marketing and creative work, gathered from leading publications, newsletters and communities, scored for freshness and curated by humAIn."
+  extraJsonLd={[crumbs]}
+>
+  <Nav />
+  <main class="fh">
+    <header class="fh-head wrap">
+      <span class="eyebrow"><span class="tk"></span><span class="mono">Firehose</span></span>
+      <h1>AI news. <em>Human-curated.</em></h1>
+      <div class="fh-head-row">
+        <p class="fh-lede">
+          The AI stories that matter for marketing and creative work, gathered from {SOURCES.length} sources, scored for
+          freshness and picked over by humAIn.
+        </p>
+        <div class="fh-head-actions">
+          <button class="btn btn-pop btn-green" type="button" data-open="submit"><span class="dot"></span>Submit a story</button>
+          <button class="btn ghost" type="button" data-open="about">How it works</button>
+        </div>
+      </div>
+      <p class="fh-updated mono" data-updated data-label={REFRESH_LABEL} aria-live="polite">Loading the feed…</p>
+    </header>
+
+    <PulseBand class="fh-pulse" h={64} />
+
+    <div class="fh-ticker wrap" data-ticker hidden>
+      <span class="fh-ticker-label mono">Trending</span>
+      <a class="fh-ticker-item" data-ticker-item href="#" target="_blank" rel="noopener"></a>
+    </div>
+
+    <div class="fh-layout wrap">
+      <aside class="fh-side">
+        <div class="fh-block">
+          <div class="fh-label mono">Topics</div>
+          <ul class="fh-topics" data-topics>
+            {
+              TOPICS.map((t) => (
+                <li>
+                  <button type="button" data-topic={t.id} class:list={[{ 'is-on': t.id === 'all', rogue: t.id === 'rogue-ai' }]}>
+                    <span>{t.id === 'rogue-ai' ? '⚡ ' : ''}{t.label}</span>
+                    <span class="fh-count" data-count={t.id}></span>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="fh-block">
+          <div class="fh-label mono">Feed stats</div>
+          <dl class="fh-stats" data-stats>
+            <div><dt>In feed</dt><dd data-stat="inFeed">–</dd></div>
+            <div><dt>Gems</dt><dd data-stat="gems">–</dd></div>
+            <div><dt>Hidden</dt><dd data-stat="hidden">–</dd></div>
+            <div><dt>Sources</dt><dd data-stat="sources">–</dd></div>
+          </dl>
+        </div>
+        <div class="fh-block fh-curator-panel" data-curator-panel hidden></div>
+      </aside>
+
+      <section class="fh-main" aria-label="Stories">
+        <div class="fh-bar">
+          <div class="fh-filters" role="tablist" aria-label="Show">
+            <button type="button" role="tab" data-filter="all" aria-selected="true">All</button>
+            <button type="button" role="tab" data-filter="gems" aria-selected="false">◆ Gems</button>
+            <button type="button" role="tab" data-filter="submitted" aria-selected="false">Submitted</button>
+            <button type="button" role="tab" data-filter="queue" aria-selected="false" hidden data-queue-tab>Queue <span data-queue-count></span></button>
+          </div>
+          <label class="fh-search">
+            <span class="sr-only">Search headlines</span>
+            <input type="search" placeholder="Search headlines" data-search autocomplete="off" />
+          </label>
+        </div>
+        <div class="fh-list" data-list aria-live="polite">
+          <p class="fh-empty">Loading…</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="fh-curator-link wrap"><button type="button" data-open="login">Curator sign-in</button></p>
+  </main>
+  <Footer />
+
+  <dialog class="fh-dialog" data-dialog="submit" aria-labelledby="fh-submit-h">
+    <form method="dialog" class="fh-form" data-submit-form novalidate>
+      <div class="fh-dialog-head">
+        <h2 id="fh-submit-h">Submit a story</h2>
+        <button type="button" class="fh-x" data-close aria-label="Close">✕</button>
+      </div>
+      <p class="fh-help">Spotted something marketers and creatives should read? Send the link. Every story is reviewed before it appears.</p>
+      <label>Link <span class="req">required</span>
+        <input name="url" type="url" inputmode="url" required maxlength="500" placeholder="https://" />
+      </label>
+      <label>Headline <span class="opt">optional</span>
+        <input name="title" type="text" maxlength="200" />
+      </label>
+      <label>Why this one? <span class="opt">optional</span>
+        <textarea name="note" rows="3" maxlength="280"></textarea>
+      </label>
+      <label class="fh-hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+      <p class="fh-msg" data-msg role="status"></p>
+      <div class="fh-dialog-foot">
+        <button class="btn btn-pop btn-green" type="submit"><span class="dot"></span>Send for review</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="fh-dialog" data-dialog="about" aria-labelledby="fh-about-h">
+    <div class="fh-dialog-head">
+      <h2 id="fh-about-h">How Firehose works</h2>
+      <button type="button" class="fh-x" data-close aria-label="Close">✕</button>
+    </div>
+    <p>
+      Firehose is an AI news feed for marketing and creative people who want to stay sharp without wading through every
+      headline. It checks {SOURCES.length} sources every morning and scores what it finds for freshness and source
+      quality.
+    </p>
+    <dl class="fh-how">
+      <div><dt>Sources</dt><dd>{publications.join(', ')}, plus {newsletters} AI newsletters and {subreddits} subreddits.</dd></div>
+      <div><dt>Scoring</dt><dd>Each story gets a trending score from how recent it is, the source's tier, and whether other outlets are carrying the same story.</dd></div>
+      <div><dt>Filter</dt><dd>Every story is checked for AI relevance before it reaches the feed. The AI newsletters and AI subreddits skip the check.</dd></div>
+      <div><dt>◆ Gems</dt><dd>Stories picked by hand as essential reading.</dd></div>
+      <div><dt>✦ Why this matters</dt><dd>A short note on why a story is worth your time. Notes marked AI-drafted are written with Claude and checked against humAIn's voice before they appear.</dd></div>
+      <div><dt>Submit</dt><dd>Send a link with the Submit button. Approved stories join the feed for a week and stay in the Submitted tab.</dd></div>
+    </dl>
+    <p class="fh-help">Firehose is part of <a href="/">humAIn</a>, the community and conference for marketers and creatives working through the AI shift.</p>
+  </dialog>
+
+  <dialog class="fh-dialog" data-dialog="login" aria-labelledby="fh-login-h">
+    <form method="dialog" class="fh-form" data-login-form>
+      <div class="fh-dialog-head">
+        <h2 id="fh-login-h">Curator sign-in</h2>
+        <button type="button" class="fh-x" data-close aria-label="Close">✕</button>
+      </div>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+      <p class="fh-msg" data-msg role="status"></p>
+      <div class="fh-dialog-foot"><button class="btn" type="submit">Sign in</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="fh-dialog" data-dialog="note" aria-labelledby="fh-note-h">
+    <form method="dialog" class="fh-form" data-note-form>
+      <div class="fh-dialog-head">
+        <h2 id="fh-note-h">Edit “Why this matters”</h2>
+        <button type="button" class="fh-x" data-close aria-label="Close">✕</button>
+      </div>
+      <p class="fh-help" data-note-story></p>
+      <label>Note <textarea name="text" rows="5" maxlength="800" required></textarea></label>
+      <p class="fh-msg" data-msg role="status"></p>
+      <div class="fh-dialog-foot"><button class="btn" type="submit">Save and publish</button></div>
+    </form>
+  </dialog>
+
+  <div class="fh-toast" data-toast hidden role="status"></div>
+</BaseLayout>
+
+<style is:global>
+  .fh { --gem: #38bdf8; --submit: #34d399; --partner: #f59e0b; --hot: #ff6b35; padding-bottom: 80px; }
+  .fh em { font-style: normal; color: var(--hot); }
+  .fh .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fh-head { padding-top: 72px; }
+  .fh-head h1 { font-family: var(--disp); font-weight: 800; font-size: clamp(44px, 7.4vw, 112px); line-height: .92; letter-spacing: -.03em; margin: 0; max-width: 14ch; text-wrap: balance; }
+  .fh-head-row { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-top: 36px; }
+  .fh-lede { margin: 0; max-width: 60ch; font-size: 19px; line-height: 1.55; color: #fff; }
+  .fh-head-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fh-updated { margin: 28px 0 0; color: var(--ink-2); font-size: 11px; }
+  .fh-pulse { margin-top: 28px; height: 64px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .fh-ticker { display: flex; align-items: baseline; gap: 16px; padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .fh-ticker-label { color: var(--hot); font-size: 11px; flex-shrink: 0; }
+  .fh-ticker-item { color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; transition: opacity .3s; }
+  .fh-ticker-item:hover { color: var(--hot); }
+
+  .fh-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding-top: 40px; }
+  @media (max-width: 900px) { .fh-layout { grid-template-columns: 1fr; gap: 24px; } .fh-side { order: 2; } }
+  .fh-block { margin-bottom: 32px; }
+  .fh-label { color: var(--ink-2); font-size: 11px; margin-bottom: 12px; }
+  .fh-topics { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  @media (max-width: 900px) { .fh-topics { flex-direction: row; flex-wrap: wrap; gap: 6px; } }
+  .fh-topics button { width: 100%; display: flex; justify-content: space-between; gap: 12px; background: none; border: 0; color: var(--ink-2); font: inherit; font-size: 15px; padding: 7px 10px; border-radius: 8px; cursor: pointer; text-align: left; }
+  @media (max-width: 900px) { .fh-topics button { width: auto; border: 1px solid var(--line-2); border-radius: 100px; padding: 6px 12px; font-size: 13px; } }
+  .fh-topics button:hover { color: var(--ink); background: var(--panel); }
+  .fh-topics button.is-on { color: var(--ink); background: var(--panel-2); }
+  .fh-topics button.rogue { color: #ff5a5a; }
+  .fh-count { font-family: var(--mono); font-size: 11px; opacity: .7; }
+  .fh-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+  .fh-stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .fh-stats dt { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .fh-stats dd { margin: 4px 0 0; font-family: var(--disp); font-weight: 800; font-size: 22px; }
+
+  .fh-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .fh-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fh-filters button { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; background: none; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 100px; padding: 8px 14px; cursor: pointer; }
+  .fh-filters button[aria-selected='true'] { background: var(--ink); color: #0b0908; border-color: var(--ink); }
+  .fh-filters button[data-filter='gems'][aria-selected='true'] { background: var(--gem); border-color: var(--gem); }
+  .fh-filters button[data-filter='submitted'][aria-selected='true'] { background: var(--submit); border-color: var(--submit); }
+  .fh-filters button[data-filter='queue'][aria-selected='true'] { background: var(--partner); border-color: var(--partner); }
+  .fh-search input { background: var(--panel); border: 1px solid var(--line-2); color: var(--ink); border-radius: 100px; padding: 9px 16px; font: inherit; font-size: 14px; width: min(280px, 70vw); }
+
+  .fh-list { display: flex; flex-direction: column; gap: 14px; }
+  .fh-empty { color: var(--ink-2); padding: 32px 0; }
+  .fh-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .fh-card.is-gem { border-color: color-mix(in srgb, var(--gem) 55%, transparent); }
+  .fh-card.is-partner { border-color: color-mix(in srgb, var(--partner) 55%, transparent); }
+  .fh-card.is-submitted { border-color: color-mix(in srgb, var(--submit) 45%, transparent); }
+  .fh-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .fh-src { color: var(--hot); }
+  .fh-badge { border-radius: 100px; padding: 2px 8px; font-size: 10px; color: #0b0908; }
+  .fh-badge.gem { background: var(--gem); }
+  .fh-badge.partner { background: var(--partner); }
+  .fh-badge.submitted { background: var(--submit); }
+  .fh-badge.draft { background: var(--yellow); }
+  .fh-card h3 { margin: 10px 0 0; font-family: var(--sans); font-weight: 700; font-size: 20px; line-height: 1.3; }
+  .fh-card h3 a { color: var(--ink); }
+  .fh-card h3 a:hover { color: var(--hot); }
+  .fh-desc { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+  .fh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .fh-chip { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 100px; padding: 3px 9px; }
+  .fh-chip.rogue { color: #ff5a5a; border-color: rgba(255, 90, 90, .5); }
+  .fh-why { margin-top: 14px; border-left: 3px solid var(--hot); padding: 4px 0 4px 14px; }
+  .fh-why-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--hot); display: flex; gap: 10px; align-items: center; }
+  .fh-why-label .ai { color: var(--ink-2); }
+  .fh-why p { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: #fff; }
+  .fh-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .fh-tools button, .fh-mini { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; background: none; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+  .fh-tools button:hover, .fh-mini:hover { color: var(--ink); border-color: var(--ink); }
+  .fh-tools button.on { color: #0b0908; background: var(--ink); }
+  .fh-tools button.gem.on { background: var(--gem); border-color: var(--gem); }
+  .fh-tools .score { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); align-self: center; margin-right: 6px; }
+  .fh-queue-fields { display: grid; gap: 8px; margin-top: 12px; }
+  .fh-queue-fields input, .fh-queue-fields select { background: var(--paper); border: 1px solid var(--line-2); color: var(--ink); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }
+
+  .fh-curator-panel { background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; padding: 14px; font-size: 13px; color: var(--ink-2); }
+  .fh-curator-panel h4 { margin: 0 0 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--partner); }
+  .fh-curator-panel p { margin: 0 0 10px; line-height: 1.5; }
+  .fh-curator-panel .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .fh-curator-panel ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .fh-curator-panel li { display: flex; justify-content: space-between; gap: 8px; }
+  .fh-curator-panel .bad { color: #ff7a7a; }
+  .fh-curator-link { padding-top: 48px; }
+  .fh-curator-link button { background: none; border: 0; color: var(--ink-2); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+  .fh-dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--line-2); border-radius: 16px; padding: 26px; width: min(540px, 92vw); max-height: 88vh; }
+  .fh-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+  .fh-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+  .fh-dialog h2 { margin: 0; font-family: var(--disp); font-weight: 800; font-size: 26px; letter-spacing: -.02em; }
+  .fh-dialog p { line-height: 1.6; }
+  .fh-x { background: none; border: 0; color: var(--ink-2); font-size: 18px; cursor: pointer; }
+  .fh-form { display: flex; flex-direction: column; gap: 14px; }
+  .fh-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; }
+  .fh-form .req, .fh-form .opt { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); font-weight: 400; }
+  .fh-form input, .fh-form textarea { background: var(--paper); border: 1px solid var(--line-2); color: var(--ink); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 15px; font-weight: 400; }
+  .fh-form .fh-hp { position: absolute; left: -9999px; }
+  .fh-help { color: var(--ink-2); font-size: 14px; margin: 0; }
+  .fh-msg { margin: 0; min-height: 1.4em; font-size: 14px; color: var(--submit); }
+  .fh-msg.err { color: #ff7a7a; }
+  .fh-dialog-foot { display: flex; justify-content: flex-end; }
+  .fh-how { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .fh-how div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+  .fh-how dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--hot); padding-top: 3px; }
+  .fh-how dd { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+  .fh-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #0b0908; padding: 12px 18px; border-radius: 100px; font-weight: 600; font-size: 14px; z-index: 60; max-width: 90vw; }
+</style>
+
+<script>
+  import { TOPICS, REDDIT_CAP } from '../data/firehose';
+
+  type Summary = { text: string; by: 'ai' | 'cat' };
+  interface Item {
+    id: string; title: string; link: string; description: string; source: string; sourceType: string;
+    pubDate: number; topics: string[]; score: number; weight: number; isGem: boolean;
+    submissionType?: 'submitted' | 'partner'; summary?: Summary;
+  }
+  interface Feed {
+    fetchedAt: number | null; items: Item[]; gems: Item[]; submitted: Item[]; ticker: Item[];
+    stats: { inFeed: number; gems: number; hidden: number; sources: number; sourcesOk: number };
+    stale?: boolean;
+  }
+  interface QueueEntry { id: string; url: string; title: string; note: string; submittedAt: number }
+  interface CuratorView {
+    curator: true; feed: Feed; queue: QueueEntry[]; hidden: { id: string; title: string; source: string; at: number }[];
+    drafts: string[]; sources: { id: string; name: string; ok: boolean; count: number; via?: string; error?: string }[];
+    notes: { enabled: boolean; model: string; review: boolean; dailyCap: number; usedToday: number };
+    report?: unknown; error?: string; voice?: string[];
+  }
+
+  const API = '/api/firehose';
+  const CUR = '/api/firehose/curator';
+  const ROGUE = 'rogue-ai';
+  const topicLabel = new Map(TOPICS.map((t) => [t.id, t.label]));
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
+  const $$ = <T extends HTMLElement = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
+  function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string> = {}, ...kids: (Node | string | null)[]) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) el.setAttribute(k, v);
+    el.append(...kids.filter((k): k is Node | string => k !== null));
+    return el;
+  }
+
+  let feed: Feed | null = null;
+  let cur: CuratorView | null = null;
+  let filter: 'all' | 'gems' | 'submitted' | 'queue' = 'all';
+  let topic = 'all';
+  let search = '';
+
+  const toast = $('[data-toast]')!;
+  let toastTimer: number | undefined;
+  function say(msg: string) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => (toast.hidden = true), 4000);
+  }
+
+  function timeAgo(ts: number) {
+    const mins = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+    if (mins < 60) return `${mins}m ago`;
+    if (mins < 1440) return `${Math.floor(mins / 60)}h ago`;
+    return `${Math.floor(mins / 1440)}d ago`;
+  }
+  const sydTime = (ts: number) =>
+    new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit', weekday: 'short' }).format(ts);
+
+  /* ---------- data ---------- */
+
+  async function load() {
+    // Only a signed-in curator's browser carries the fh_c hint, so ordinary
+    // visits never call the curator API.
+    if (/(?:^|;\s*)fh_c=1/.test(document.cookie)) {
+      try {
+        const c = await fetch(CUR, { credentials: 'same-origin' }).then((r) => r.json());
+        if (c.curator) {
+          setCurator(c as CuratorView);
+          return;
+        }
+      } catch {
+        /* fall through to the public feed */
+      }
+    }
+    cur = null;
+    const res = await fetch(API);
+    feed = (await res.json()) as Feed;
+    render();
+    if (feed.stale) refreshIfStale();
+  }
+
+  async function refreshIfStale() {
+    $('[data-updated]')!.textContent = 'Fetching the latest stories…';
+    try {
+      await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'refresh' }) });
+      const res = await fetch(API, { cache: 'reload' });
+      feed = (await res.json()) as Feed;
+      render();
+    } catch {
+      renderUpdated();
+    }
+  }
+
+  function setCurator(view: CuratorView) {
+    cur = view;
+    feed = view.feed;
+    if (view.error) say(view.error);
+    if (view.voice?.length) say(`Saved. A voice check flagged that it ${view.voice.join(', ')}.`);
+    render();
+  }
+
+  async function act(body: Record<string, unknown>, busyMsg?: string) {
+    if (busyMsg) say(busyMsg);
+    const res = await fetch(CUR, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      say(data.error ?? 'That didn’t work.');
+      if (res.status === 401 && body.action !== 'login') load();
+      return null;
+    }
+    if (data.curator) setCurator(data as CuratorView);
+    else load();
+    return data;
+  }
+
+  /* ---------- rendering ---------- */
+
+  function renderUpdated() {
+    const el = $('[data-updated]')!;
+    if (!feed?.fetchedAt) {
+      el.textContent = 'The first refresh hasn’t run yet.';
+      return;
+    }
+    el.textContent = `Updated ${sydTime(feed.fetchedAt)} Sydney time · ${el.dataset.label}`;
+  }
+
+  function capReddit(list: Item[]) {
+    const max = Math.ceil(list.length * REDDIT_CAP);
+    let n = 0;
+    return list.filter((i) => (i.sourceType !== 'reddit' || i.isGem ? true : n < max ? (n++, true) : false));
+  }
+
+  function visible(): Item[] {
+    if (!feed) return [];
+    const q = search.toLowerCase();
+    const bySearch = (i: Item) => (q ? i.title.toLowerCase().includes(q) : true);
+    if (filter === 'submitted') return feed.submitted.filter(bySearch);
+    const base = filter === 'gems' ? feed.gems : feed.items;
+    const list = base.filter((i) => (topic === 'all' ? true : i.topics.includes(topic))).filter(bySearch);
+    return filter === 'all' && topic === 'all' ? capReddit(list) : list;
+  }
+
+  function card(item: Item) {
+    const kind = item.submissionType;
+    const el = h('article', {
+      class: ['fh-card', item.isGem ? 'is-gem' : '', kind ? `is-${kind}` : ''].join(' ').trim(),
+    });
+    const meta = h(
+      'div',
+      { class: 'fh-meta' },
+      h('span', { class: 'fh-src' }, item.source),
+      h('span', {}, timeAgo(item.pubDate)),
+      item.isGem ? h('span', { class: 'fh-badge gem' }, '◆ Gem') : null,
+      kind === 'partner' ? h('span', { class: 'fh-badge partner' }, 'Partner') : null,
+      kind === 'submitted' ? h('span', { class: 'fh-badge submitted' }, 'Reader pick') : null,
+    );
+    const a = h('a', { href: item.link, target: '_blank', rel: 'noopener' }, item.title);
+    el.append(meta, h('h3', {}, a));
+    if (item.description) el.append(h('p', { class: 'fh-desc' }, item.description));
+    if (item.topics.length) {
+      el.append(
+        h(
+          'div',
+          { class: 'fh-chips' },
+          ...item.topics.map((t) => h('span', { class: `fh-chip${t === ROGUE ? ' rogue' : ''}` }, `${t === ROGUE ? '⚡ ' : ''}${topicLabel.get(t) ?? t}`)),
+        ),
+      );
+    }
+    if (item.summary) {
+      const draft = cur?.drafts.includes(item.id);
+      el.append(
+        h(
+          'div',
+          { class: 'fh-why' },
+          h(
+            'div',
+            { class: 'fh-why-label' },
+            '✦ Why this matters',
+            item.summary.by === 'ai' ? h('span', { class: 'ai' }, 'AI-drafted') : null,
+            draft ? h('span', { class: 'fh-badge draft' }, 'Draft, not shown') : null,
+          ),
+          h('p', {}, item.summary.text),
+        ),
+      );
+    }
+    if (cur) el.append(tools(item));
+    return el;
+  }
+
+  function btn(label: string, onClick: () => void, cls = '', title = '') {
+    const b = h('button', { type: 'button', class: cls, ...(title ? { title, 'aria-label': title } : {}) }, label);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function tools(item: Item) {
+    const isDraft = cur?.drafts.includes(item.id);
+    const box = h('div', { class: 'fh-tools' }, h('span', { class: 'score' }, `Score ${item.score}`));
+    box.append(
+      btn('◆ Gem', () => act({ action: 'gem', id: item.id }), `gem${item.isGem ? ' on' : ''}`, item.isGem ? 'Remove from Gems' : 'Make this a Gem'),
+      btn('▲', () => act({ action: 'weight', id: item.id, dir: 1 }), item.weight === 1 ? 'on' : '', 'Weight up'),
+      btn('▼', () => act({ action: 'weight', id: item.id, dir: -1 }), item.weight === -1 ? 'on' : '', 'Weight down'),
+      btn('Hide', () => act({ action: 'hide', id: item.id }), '', 'Hide this story'),
+    );
+    if (!item.summary) box.append(btn('Write note', () => act({ action: 'note-write', id: item.id }, 'Writing a note…')));
+    if (isDraft) box.append(btn('Publish note', () => act({ action: 'note-approve', id: item.id })));
+    if (item.summary) {
+      box.append(
+        btn('Edit note', () => openNote(item)),
+        btn('Remove note', () => act({ action: 'note-clear', id: item.id })),
+      );
+    }
+    return box;
+  }
+
+  function queueCard(q: QueueEntry) {
+    const el = h('article', { class: 'fh-card is-submitted' });
+    let host = q.url;
+    try { host = new URL(q.url).hostname.replace(/^www\./, ''); } catch { /* keep */ }
+    el.append(
+      h('div', { class: 'fh-meta' }, h('span', { class: 'fh-src' }, host), h('span', {}, `sent ${timeAgo(q.submittedAt)}`)),
+      h('h3', {}, h('a', { href: q.url, target: '_blank', rel: 'noopener noreferrer' }, q.title || q.url)),
+    );
+    if (q.note) el.append(h('p', { class: 'fh-desc' }, `“${q.note}”`));
+    const title = h('input', { type: 'text', value: q.title, placeholder: 'Headline to show', maxlength: '200', 'aria-label': 'Headline' }) as HTMLInputElement;
+    const type = h('select', { 'aria-label': 'Type' }, h('option', { value: 'submitted' }, 'Reader pick'), h('option', { value: 'partner' }, 'Partner')) as HTMLSelectElement;
+    el.append(h('div', { class: 'fh-queue-fields' }, title, type));
+    const box = h('div', { class: 'fh-tools' });
+    box.append(
+      btn('Approve', () => act({ action: 'approve', id: q.id, type: type.value, title: title.value })),
+      btn('Reject', () => act({ action: 'reject', id: q.id })),
+    );
+    el.append(box);
+    return el;
+  }
+
+  function renderList() {
+    const list = $('[data-list]')!;
+    list.replaceChildren();
+    if (filter === 'queue' && cur) {
+      if (!cur.queue.length) list.append(h('p', { class: 'fh-empty' }, 'Nothing waiting for review.'));
+      cur.queue.forEach((q) => list.append(queueCard(q)));
+      return;
+    }
+    const items = visible();
+    if (!items.length) {
+      const msg = !feed?.fetchedAt
+        ? 'The feed is being fetched for the first time. Check back in a minute.'
+        : filter === 'gems'
+          ? 'No Gems yet.'
+          : filter === 'submitted'
+            ? 'No reader stories yet. Send one with Submit a story.'
+            : 'Nothing matches that.';
+      list.append(h('p', { class: 'fh-empty' }, msg));
+      return;
+    }
+    items.forEach((i) => list.append(card(i)));
+  }
+
+  function renderSide() {
+    if (!feed) return;
+    for (const t of TOPICS) {
+      const el = $(`[data-count="${t.id}"]`);
+      if (el) el.textContent = String(t.id === 'all' ? feed.items.length : feed.items.filter((i) => i.topics.includes(t.id)).length);
+    }
+    const s = feed.stats;
+    $('[data-stat="inFeed"]')!.textContent = String(s.inFeed);
+    $('[data-stat="gems"]')!.textContent = String(s.gems);
+    $('[data-stat="hidden"]')!.textContent = String(s.hidden);
+    $('[data-stat="sources"]')!.textContent = s.sources ? `${s.sourcesOk}/${s.sources}` : '–';
+    $$('[data-topic]').forEach((b) => b.classList.toggle('is-on', b.dataset.topic === topic));
+    $$('[data-filter]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === filter)));
+    const qt = $('[data-queue-tab]')!;
+    qt.hidden = !cur;
+    $('[data-queue-count]')!.textContent = cur?.queue.length ? `(${cur.queue.length})` : '';
+    renderPanel();
+  }
+
+  function renderPanel() {
+    const panel = $('[data-curator-panel]')!;
+    panel.hidden = !cur;
+    panel.replaceChildren();
+    if (!cur) return;
+    const n = cur.notes;
+    panel.append(
+      h('h4', {}, 'Curator'),
+      h(
+        'p',
+        {},
+        n.enabled
+          ? `Notes: ${n.model}, ${n.review ? 'held as drafts for you to publish' : 'published straight away'}. ${n.usedToday} of ${n.dailyCap} calls used today.`
+          : 'Notes are off until an ANTHROPIC_API_KEY is added in Netlify.',
+      ),
+    );
+    const row = h('div', { class: 'row' });
+    const mini = (label: string, fn: () => void) => {
+      const b = btn(label, fn, 'fh-mini');
+      row.append(b);
+    };
+    mini('Refresh now', () => act({ action: 'refresh' }, 'Fetching every source…'));
+    if (n.enabled) mini('Write due notes', () => act({ action: 'write-notes' }, 'Writing notes…'));
+    mini('Sign out', () => act({ action: 'logout' }));
+    panel.append(row);
+
+    const failed = cur.sources.filter((s) => !s.ok);
+    panel.append(h('h4', {}, `Sources ${cur.sources.length - failed.length}/${cur.sources.length}`));
+    if (failed.length) {
+      panel.append(h('ul', {}, ...failed.map((s) => h('li', {}, h('span', { class: 'bad' }, s.name), h('span', {}, s.error ?? 'failed')))));
+    } else if (cur.sources.length) {
+      panel.append(h('p', {}, 'Every source answered on the last refresh.'));
+    }
+    if (cur.hidden.length) {
+      panel.append(h('h4', {}, `Hidden (${cur.hidden.length})`));
+      const ul = h('ul', {});
+      cur.hidden.slice(0, 12).forEach((x) => ul.append(h('li', {}, h('span', {}, x.title.slice(0, 48)), btn('Unhide', () => act({ action: 'unhide', id: x.id }), 'fh-mini'))));
+      panel.append(ul);
+    }
+  }
+
+  let tickIdx = 0;
+  let tickTimer: number | undefined;
+  function renderTicker() {
+    const wrap = $('[data-ticker]')!;
+    const top = feed?.ticker ?? [];
+    wrap.hidden = top.length === 0;
+    clearInterval(tickTimer);
+    if (!top.length) return;
+    const a = $<HTMLAnchorElement>('[data-ticker-item]')!;
+    const show = () => {
+      const it = top[tickIdx % top.length];
+      a.textContent = `${it.title} · ${it.source}`;
+      a.href = it.link;
+    };
+    show();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tickTimer = window.setInterval(() => {
+        tickIdx++;
+        show();
+      }, 4000);
+    }
+  }
+
+  function render() {
+    renderUpdated();
+    renderSide();
+    renderList();
+    renderTicker();
+  }
+
+  /* ---------- controls ---------- */
+
+  $$('[data-topic]').forEach((b) =>
+    b.addEventListener('click', () => {
+      topic = b.dataset.topic!;
+      if (filter === 'submitted' || filter === 'queue') filter = 'all';
+      render();
+    }),
+  );
+  $$('[data-filter]').forEach((b) =>
+    b.addEventListener('click', () => {
+      filter = b.dataset.filter as typeof filter;
+      render();
+    }),
+  );
+  $<HTMLInputElement>('[data-search]')!.addEventListener('input', (e) => {
+    search = (e.target as HTMLInputElement).value;
+    renderList();
+  });
+
+  const dialogs = new Map($$<HTMLDialogElement>('dialog[data-dialog]').map((d) => [d.dataset.dialog!, d]));
+  $$('[data-open]').forEach((b) => b.addEventListener('click', () => dialogs.get(b.dataset.open!)?.showModal()));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => (b.closest('dialog') as HTMLDialogElement).close()));
+  dialogs.forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+
+  function formMsg(form: HTMLElement, text: string, err = false) {
+    const m = $('[data-msg]', form)!;
+    m.textContent = text;
+    m.classList.toggle('err', err);
+  }
+
+  const submitForm = $<HTMLFormElement>('[data-submit-form]')!;
+  submitForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(submitForm);
+    if (!String(fd.get('url') ?? '').trim()) return formMsg(submitForm, 'Paste the link to the story first.', true);
+    formMsg(submitForm, 'Sending…');
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'submit', ...Object.fromEntries(fd) }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return formMsg(submitForm, data.error ?? 'That didn’t send. Please try again.', true);
+    submitForm.reset();
+    formMsg(submitForm, 'Thanks. It’s in the review queue.');
+    if (cur) load();
+  });
+
+  const loginForm = $<HTMLFormElement>('[data-login-form]')!;
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formMsg(loginForm, 'Checking…');
+    const data = await act({ action: 'login', password: new FormData(loginForm).get('password') });
+    if (data) {
+      loginForm.reset();
+      formMsg(loginForm, '');
+      dialogs.get('login')!.close();
+    } else formMsg(loginForm, 'That didn’t work.', true);
+  });
+
+  const noteForm = $<HTMLFormElement>('[data-note-form]')!;
+  let noteId = '';
+  function openNote(item: Item) {
+    noteId = item.id;
+    $('[data-note-story]', noteForm)!.textContent = item.title;
+    (noteForm.elements.namedItem('text') as HTMLTextAreaElement).value = item.summary?.text ?? '';
+    formMsg(noteForm, '');
+    dialogs.get('note')!.showModal();
+  }
+  noteForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = (noteForm.elements.namedItem('text') as HTMLTextAreaElement).value;
+    const data = await act({ action: 'note-edit', id: noteId, text });
+    if (data) dialogs.get('note')!.close();
+  });
+
+  load();
+</script>

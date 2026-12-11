@@ -912,3 +912,18 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   **Open:** what happens on 20 Oct and where; times; 2027 ticket FAQ (still 2026
   prices and day order); share image `og-default.jpg` still reads "13–14
   October 2026"; whether Stone & Chalk is named for 2027.
+- 2026-12-11 — **FAQ rewritten for 2027.** Cat confirmed 20 Oct 2027 is
+  workshops and masterclasses (venue not given); 21 Oct is the flagship
+  conference at The Collider, Tech Central. FAQ now opens with dates, venue and
+  ticket status in plain text. Removed: "best AI event in Sydney", SXSW, "Is
+  2026 the first year", "What's included in a two-day pass", "Group discounts"
+  (2026 pass and team details, to come back once 2027 tickets are confirmed).
+  Added: what people discuss (2026 examples, checked against the schedule
+  data), technical background, whether registering books a place. "What is
+  humAIn" now covers who runs it. Event JSON-LD has a workshops subEvent on 20
+  Oct with no location.
+- 2026-12-11 — **Belinda Cusack removed from the site** (Cat's request): About
+  page founder card, About copy, terms contact name, privacy officer email
+  (now admin@humain.au) and her team photo. The 2026 B&T media-partner news
+  item still names and quotes her; left pending Cat's call. Thinkerbell's Matt
+  Plant session is described as a workshop (Cat). 2027 workshop venue TBC.

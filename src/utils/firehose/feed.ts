@@ -6,7 +6,7 @@
  * Filtering by topic, Gems and search, and the Reddit cap, happen in the page
  * on this list, in the same order as the app.
  */
-import { REDDIT_CAP, SEVEN_DAYS, WEIGHT_BOOST } from '../../data/firehose';
+import { MAX_AGE, REDDIT_CAP, SEVEN_DAYS, WEIGHT_BOOST } from '../../data/firehose';
 import { submissionScore, trendingScore } from './score';
 import type { Curation, Snapshot, SnapshotItem, Submission, Submissions } from './store';
 
@@ -109,7 +109,9 @@ export function buildFeed(
   const drafts = opts.includeDrafts ?? false;
   const hidden = (id: string) => Boolean(cur.hidden[id]);
 
-  const rss = (snap?.items ?? []).filter((i) => !hidden(i.id)).map((i) => snapItem(i, cur, now));
+  const rss = (snap?.items ?? [])
+    .filter((i) => !hidden(i.id) && now - i.pubDate < MAX_AGE)
+    .map((i) => snapItem(i, cur, now));
   const approved = subs.items
     .filter((s) => s.status === 'approved')
     .sort((a, b) => b.submittedAt - a.submittedAt)

@@ -74,6 +74,10 @@ export const WEIGHT_BOOST = 50;
 export const REDDIT_CAP = 0.3;
 /** Approved reader submissions stay in the main feed for this long. */
 export const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+
+// Feed stories older than this are left out. Quiet newsletters return their
+// last few posts however old, and the old app showed them all.
+export const MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 /** How many items to keep from each feed per refresh. */
 export const MAX_ITEMS = { reddit: 5, other: 10 } as const;
 /** Rogue AI shows in red with a lightning bolt, as before. */

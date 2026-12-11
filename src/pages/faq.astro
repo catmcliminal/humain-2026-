@@ -56,7 +56,7 @@ const faqJsonLd = {
       secNum="— FAQ"
       h1="FAQ"
       title="humAIn 2027: frequently asked questions"
-      lede="20 and 21 October 2027 · Flagship conference 21 October · The Collider, Tech Central, Sydney"
+      lede="Workshops and masterclasses 20 October 2027 · Flagship conference 21 October 2027 · The Collider, Tech Central, Sydney"
     />
     <PulseBand h={80} />
 
@@ -64,13 +64,18 @@ const faqJsonLd = {
       <div class="wrap">
         <div class="faq-facts rv">
           <p>
-            humAIn is Australia's conference on AI, marketing and creativity. The 2027
-            edition runs on 20 and 21 October in Sydney, with the flagship conference on
-            21 October at The Collider, Tech Central, 477 Pitt Street, Sydney. It is built
-            for CMOs, marketing and agency leaders, and creative industry executives: at
-            the last edition, 56% of delegates were marketing leaders and 81% were senior
-            decision-makers. humAIn ran for three years under the Mumbrella/Unmade banner
-            and has been fully independent since 2026.
+            <b>Dates:</b> workshops and masterclasses on Wednesday 20 October 2027; the
+            flagship conference on Thursday 21 October 2027.<br />
+            <b>Venue:</b> the conference is at The Collider, Tech Central, 477 Pitt Street,
+            Sydney.<br />
+            <b>Tickets:</b> not on sale yet. Super early bird tickets go on sale soon;
+            <a href="/#subscribe">register for humAIn 2027</a> to hear when they do.
+          </p>
+          <p>
+            humAIn is Australia's conference on AI, marketing and creativity, built for
+            CMOs, marketing and agency leaders, and creative industry executives. It ran
+            for three years under the Mumbrella/Unmade banner and has been fully
+            independent since 2026.
           </p>
         </div>
         {groups.map((g) => (
@@ -113,6 +118,9 @@ const faqJsonLd = {
     line-height: 1.65;
     color: #fff;
     margin: 0;
+  }
+  .faq-facts p + p {
+    margin-top: 16px;
   }
   .faq-facts a {
     color: var(--ink);

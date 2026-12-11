@@ -922,3 +922,8 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   data), technical background, whether registering books a place. "What is
   humAIn" now covers who runs it. Event JSON-LD has a workshops subEvent on 20
   Oct with no location.
+- 2026-12-11 — **Belinda Cusack removed from the site** (Cat's request): About
+  page founder card, About copy, terms contact name, privacy officer email
+  (now admin@humain.au) and her team photo. The 2026 B&T media-partner news
+  item still names and quotes her; left pending Cat's call. Thinkerbell's Matt
+  Plant session is described as a workshop (Cat). 2027 workshop venue TBC.

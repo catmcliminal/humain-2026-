@@ -927,3 +927,5 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   (now admin@humain.au) and her team photo. The 2026 B&T media-partner news
   item still names and quotes her; left pending Cat's call. Thinkerbell's Matt
   Plant session is described as a workshop (Cat). 2027 workshop venue TBC.
+
+- 2026-12-11: Added a "What is humAIn Labs?" FAQ entry (monthly series at Stone & Chalk, next one February 2027), from Cat's own description.

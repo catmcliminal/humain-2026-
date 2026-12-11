@@ -900,3 +900,15 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   sticker (default spot top right, may overlap one card until dragged/Tidy);
   mobile board height raised 1180 → 1340px to fit. Cite is long — check how
   the sticker footer wraps. Not viewed in a browser.
+- 2026-12-11 — **2027 dates in search text, event markup, FAQ and footer.**
+  Per Cat: humAIn 2027 is 20 and 21 October 2027, flagship conference 21
+  October at The Collider, Tech Central, 477 Pitt Street, Sydney. Default page
+  title and description, homepage Event JSON-LD (dates only, no times; a
+  flagship-conference subEvent on 21 Oct; ticket offers and the 250 capacity
+  removed until 2027 tickets exist; keynotes only from year-2027 speakers),
+  /faq header and summary, six FAQ answers, and the footer venue line now say
+  2027. New `EDITION_VENUE` / `EDITION_VENUE_LINE` in `src/data/venue.ts`;
+  `VENUE` / `VENUE_LINE` stay as the 2026 venue for the 2026 programme pages.
+  **Open:** what happens on 20 Oct and where; times; 2027 ticket FAQ (still 2026
+  prices and day order); share image `og-default.jpg` still reads "13–14
+  October 2026"; whether Stone & Chalk is named for 2027.

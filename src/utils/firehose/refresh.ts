@@ -24,16 +24,15 @@ import { summaryConfig, writeSummary } from './summaries';
  */
 export const STALE_MS = 25 * 60 * 60 * 1000;
 /**
- * How many top stories get a note automatically, besides Gems and approved
- * submissions. Off by default to keep AI costs down: notes are written for
- * the stories Cat picks. Set FIREHOSE_SUMMARY_TOP_STORIES in Netlify to turn
- * it on (for example 6).
+ * How many top stories get a note automatically on each refresh, besides
+ * Gems and approved submissions (default 10). Set FIREHOSE_SUMMARY_TOP_STORIES
+ * to 0 in Netlify to write notes only for the stories Cat picks.
  */
 function topN(): number {
   const raw = (typeof process !== 'undefined' ? process.env?.FIREHOSE_SUMMARY_TOP_STORIES : undefined) ??
     (import.meta as { env?: Record<string, string | undefined> }).env?.FIREHOSE_SUMMARY_TOP_STORIES;
-  const n = Number(raw ?? 0);
-  return Number.isFinite(n) ? Math.max(0, Math.min(20, Math.floor(n))) : 0;
+  const n = raw === undefined || raw === '' ? 10 : Number(raw);
+  return Number.isFinite(n) ? Math.max(0, Math.min(20, Math.floor(n))) : 10;
 }
 /** Notes written in parallel. */
 const PARALLEL = 4;

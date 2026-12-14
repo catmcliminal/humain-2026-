@@ -241,6 +241,10 @@ const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => 
   .fh-why-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--hot); display: flex; gap: 10px; align-items: center; }
   .fh-why-label .ai { color: var(--ink-2); }
   .fh-why p { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: #fff; }
+  .fh-votes { display: flex; gap: 8px; margin-top: 14px; }
+  .fh-votes button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-family: var(--mono); font-size: 12px; background: none; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .fh-votes button:hover { color: var(--ink); border-color: var(--ink); }
+  .fh-votes button[aria-pressed='true'] { color: #0b0908; background: var(--ink); border-color: var(--ink); }
   .fh-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .fh-tools button, .fh-mini { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; background: none; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
   .fh-tools button:hover, .fh-mini:hover { color: var(--ink); border-color: var(--ink); }
@@ -306,6 +310,12 @@ const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => 
 
   const API = '/api/firehose';
   const CUR = '/api/firehose/curator';
+  const VOTES = '/api/firehose/votes';
+  const MINE_KEY = 'fh_votes';
+  let votes: Record<string, [number, number]> = {};
+  const mine: Record<string, 1 | -1> = (() => {
+    try { return JSON.parse(localStorage.getItem(MINE_KEY) ?? '{}') ?? {}; } catch { return {}; }
+  })();
   const ROGUE = 'rogue-ai';
   const topicLabel = new Map(TOPICS.map((t) => [t.id, t.label]));
 
@@ -474,8 +484,64 @@ const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => 
         ),
       );
     }
+    el.append(voteBar(item));
     if (cur) el.append(tools(item));
     return el;
+  }
+
+  function voteBar(item: Item) {
+    const box = h('div', { class: 'fh-votes' });
+    const make = (dir: 1 | -1, icon: string, label: string) => {
+      const num = h('span', {});
+      const b = h('button', { type: 'button', 'aria-label': label }, h('span', { 'aria-hidden': 'true' }, icon), num) as HTMLButtonElement;
+      b.addEventListener('click', () => vote(item.id, dir, paint));
+      return { b, num, dir, label };
+    };
+    const buttons = [make(1, '👍', 'Upvote'), make(-1, '👎', 'Downvote')];
+    function paint() {
+      const count = votes[item.id] ?? [0, 0];
+      buttons.forEach(({ b, num, dir, label }, i) => {
+        num.textContent = String(count[i]);
+        b.setAttribute('aria-pressed', String(mine[item.id] === dir));
+        b.setAttribute('aria-label', `${label} (${count[i]})`);
+      });
+    }
+    paint();
+    box.append(...buttons.map((x) => x.b));
+    return box;
+  }
+
+  let voting = false;
+  async function vote(id: string, dir: 1 | -1, paint: () => void) {
+    if (voting) return;
+    voting = true;
+    // Pressing your own vote again takes it back.
+    const next = mine[id] === dir ? 0 : dir;
+    try {
+      const res = await fetch(VOTES, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, dir: next }) });
+      const data = await res.json();
+      if (!res.ok) return say(data.error ?? 'That didn’t work.');
+      votes[id] = data.count;
+      if (next) mine[id] = next;
+      else delete mine[id];
+      try { localStorage.setItem(MINE_KEY, JSON.stringify(mine)); } catch { /* private window */ }
+      paint();
+    } catch {
+      say('That didn’t work.');
+    } finally {
+      voting = false;
+    }
+  }
+
+  async function loadVotes() {
+    try {
+      const data = await fetch(VOTES).then((r) => r.json());
+      // A vote cast while this was loading is newer than the cached counts.
+      votes = { ...data.votes, ...votes };
+      if (feed) renderList();
+    } catch {
+      /* the feed works without counts */
+    }
   }
 
   function btn(label: string, onClick: () => void, cls = '', title = '') {
@@ -716,4 +782,5 @@ const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => 
   });
 
   load();
+  loadVotes();
 </script>

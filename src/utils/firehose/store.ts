@@ -8,6 +8,7 @@
  *   snapshot     the feed as of the last refresh (written 4 times a day)
  *   curation     Gems, hidden stories, weights and "Why this matters" notes
  *   submissions  reader submissions and the spam counters
+ *   votes        reader up and down votes
  *   lock         a short lease so two refreshes never run at once
  *
  * The store is site-wide, so a deploy preview and production share it.
@@ -74,13 +75,21 @@ export interface Submissions {
   loginFails: number[];
 }
 
-type DocName = 'snapshot' | 'curation' | 'submissions' | 'lock';
-type Docs = { snapshot: Snapshot | null; curation: Curation; submissions: Submissions; lock: { until: number } };
+export interface Votes {
+  /** Per story: each visitor's vote, and when the last one came in. */
+  items: Record<string, { at: number; by: Record<string, 1 | -1> }>;
+  /** Recent vote times across the site, for the rate limit. */
+  recent: number[];
+}
+
+type DocName = 'snapshot' | 'curation' | 'submissions' | 'votes' | 'lock';
+type Docs = { snapshot: Snapshot | null; curation: Curation; submissions: Submissions; votes: Votes; lock: { until: number } };
 
 const empty: { [K in DocName]: () => Docs[K] } = {
   snapshot: () => null,
   curation: () => ({ gems: {}, hidden: {}, weights: {}, summaries: {}, skipped: {}, usage: {} }),
   submissions: () => ({ items: [], byVisitor: {}, recent: [], loginFails: [] }),
+  votes: () => ({ items: {}, recent: [] }),
   lock: () => ({ until: 0 }),
 };
 

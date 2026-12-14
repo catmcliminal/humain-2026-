@@ -38,19 +38,22 @@ results to the log below."* Or manually:
 
 1. **Google (AU)** — in a private window or with &gl=au: search each of:
    `AI marketing event Australia` · `AI marketing conference Australia` ·
-   `AI marketing conference Sydney` · `AI conference Sydney 2026` ·
-   `best AI conferences Australia 2026` · `AI and creativity conference Australia` ·
-   `SXSW Sydney alternative` · `CMO conferences Australia 2026` ·
-   `AI events Sydney October` · `marketing conferences Australia October 2026`.
+   `AI marketing conference Sydney` · `AI conference Sydney 2027` ·
+   `best AI conferences Australia 2027` · `AI and creativity conference Australia` ·
+   `SXSW Sydney alternative` · `CMO conferences Australia 2027` ·
+   `AI events Sydney October 2027` · `marketing conferences Australia October 2027`.
    Record humain.au's position and whether an AI Overview appears and names humAIn.
 2. **ChatGPT / Perplexity / Claude** — ask each: *"What's a good AI marketing
-   conference in Australia in 2026?"* and *"Is there an alternative to SXSW Sydney
-   this October?"* Record whether humAIn is named (not just linked) and what facts
+   conference in Australia in 2027?"* and *"Is there an alternative to SXSW Sydney
+   in October 2027?"* Record whether humAIn is named (not just linked) and what facts
    are cited.
 3. **Humanitix referral data** — check ticket-page referrer sources for traffic from
    new listings; update live-status column in outreach-log.md.
 4. **Google Search Console** (if not yet set up: verify humain.au — this closes the
    biggest measurement gap) — impressions/clicks for the queries above.
+
+Searches moved from 2026 to 2027 on 2026-12-14, so results logged before then are not
+directly comparable.
 
 ## Weekly log
 

@@ -929,3 +929,4 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   Plant session is described as a workshop (Cat). 2027 workshop venue TBC.
 
 - 2026-12-11: Added a "What is humAIn Labs?" FAQ entry (monthly series at Stone & Chalk, next one February 2027), from Cat's own description.
+- 2026-12-14: Added a "Speaking" group of six FAQ entries (Cat's wording): independent speakers, pitch deadline 29 July 2027, pitch video, payment, recordings, how to pitch. Reworded the partners, speakers, programme and workshops pages so 2026 reads as past.

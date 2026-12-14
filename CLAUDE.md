@@ -11,7 +11,7 @@ manually. Keep its checkboxes and decision log current.
 
 ## Goal
 
-Clean handover to a non-technical owner (Cat / Belinda Cusack) and her partner.
+Clean handover to a non-technical owner (Cat McGinn).
 They will edit content (Speakers, Schedule, News, Gallery, Sponsors, FAQ) through
 the hosted Keystatic admin (GitHub storage mode) without touching code. Avoid
 anything that adds handover fragility: no hosted databases, no separate CMS

@@ -905,3 +905,33 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   sticker (default spot top right, may overlap one card until dragged/Tidy);
   mobile board height raised 1180 → 1340px to fit. Cite is long — check how
   the sticker footer wraps. Not viewed in a browser.
+- 2026-12-11 — **2027 dates in search text, event markup, FAQ and footer.**
+  Per Cat: humAIn 2027 is 20 and 21 October 2027, flagship conference 21
+  October at The Collider, Tech Central, 477 Pitt Street, Sydney. Default page
+  title and description, homepage Event JSON-LD (dates only, no times; a
+  flagship-conference subEvent on 21 Oct; ticket offers and the 250 capacity
+  removed until 2027 tickets exist; keynotes only from year-2027 speakers),
+  /faq header and summary, six FAQ answers, and the footer venue line now say
+  2027. New `EDITION_VENUE` / `EDITION_VENUE_LINE` in `src/data/venue.ts`;
+  `VENUE` / `VENUE_LINE` stay as the 2026 venue for the 2026 programme pages.
+  **Open:** what happens on 20 Oct and where; times; 2027 ticket FAQ (still 2026
+  prices and day order); share image `og-default.jpg` still reads "13–14
+  October 2026"; whether Stone & Chalk is named for 2027.
+- 2026-12-11 — **FAQ rewritten for 2027.** Cat confirmed 20 Oct 2027 is
+  workshops and masterclasses (venue not given); 21 Oct is the flagship
+  conference at The Collider, Tech Central. FAQ now opens with dates, venue and
+  ticket status in plain text. Removed: "best AI event in Sydney", SXSW, "Is
+  2026 the first year", "What's included in a two-day pass", "Group discounts"
+  (2026 pass and team details, to come back once 2027 tickets are confirmed).
+  Added: what people discuss (2026 examples, checked against the schedule
+  data), technical background, whether registering books a place. "What is
+  humAIn" now covers who runs it. Event JSON-LD has a workshops subEvent on 20
+  Oct with no location.
+- 2026-12-11 — **Belinda Cusack removed from the site** (Cat's request): About
+  page founder card, About copy, terms contact name, privacy officer email
+  (now admin@humain.au) and her team photo. The 2026 B&T media-partner news
+  item still names and quotes her; left pending Cat's call. Thinkerbell's Matt
+  Plant session is described as a workshop (Cat). 2027 workshop venue TBC.
+
+- 2026-12-11: Added a "What is humAIn Labs?" FAQ entry (monthly series at Stone & Chalk, next one February 2027), from Cat's own description.
+- 2026-12-14: Added a "Speaking" group of six FAQ entries (Cat's wording): independent speakers, pitch deadline 29 July 2027, pitch video, payment, recordings, how to pitch. Reworded the partners, speakers, programme and workshops pages so 2026 reads as past.

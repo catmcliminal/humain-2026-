@@ -1,7 +1,7 @@
 ---
-question: When and where is humAIn 2026?
+question: When and where is humAIn 2027?
 category: About
-order: 2
+order: 1
 ---
 
-humAIn 2026 takes place on **13–14 October 2026** at Stone & Chalk, Tech Central Innovation Hub (The Collider, 477 Pitt St, Haymarket), Sydney, Australia. Day one is the conference; day two is the workshop programme.
+humAIn 2027 runs over two days in Sydney. Workshops and masterclasses are on **Wednesday 20 October 2027**, at a venue to be confirmed. The flagship conference is on **Thursday 21 October 2027** at The Collider, Tech Central, 477 Pitt Street, Sydney.

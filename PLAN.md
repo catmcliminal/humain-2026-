@@ -120,6 +120,7 @@ at `_source/humAIn - 06 Pulse.html`).
 | 2026-12-11 | Firehose "Why this matters" notes are AI drafts held for Cat to publish by default (`FIREHOSE_SUMMARY_REVIEW`), labelled AI-drafted, written automatically for the top 10 stories each refresh plus every Gem and approved submission (`FIREHOSE_SUMMARY_TOP_STORIES`, 0 = Gems and submissions only), with a daily cap | The editorial standards say published writing is human authored; review mode keeps that true until Cat decides otherwise. One note per story keeps the cost to a few dollars a month |
 | 2026-12-11 | Firehose page copy (headline, intro, How it works) is draft text adapted from the old app's About box and must be replaced with Cat's words before it goes live | "Never invent copy for this site" above |
 | 2026-12-14 | Firehose has reader up/down votes (👍 👎 with counts), one per browser per story, in a `votes` blob behind `/api/firehose/votes`. Votes never change score or order; ▲▼ weighting stays curator-only | Cat asked for reader voting. Counts-only because anonymous votes are easy to game; letting them affect ranking is a later choice |
+| 2026-12-15 | Firehose headline, intro and How it works are now Cat's wording (replacing the 2026-12-11 draft copy); headline accent is brand pink. The source list in How it works is typed by hand, so update it if sources in `src/data/firehose.ts` change | Supplied by Cat |
 
 ## Day one running order (2026-09-21)
 

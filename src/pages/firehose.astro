@@ -12,27 +12,24 @@ import Footer from '../components/Footer.astro';
 import PulseBand from '../components/PulseBand.astro';
 import { SITE } from '../config';
 import { breadcrumbJsonLd } from '../utils/breadcrumbs';
-import { SOURCES, TOPICS, REFRESH_LABEL } from '../data/firehose';
+import { TOPICS, REFRESH_LABEL } from '../data/firehose';
 
 const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]);
-const newsletters = SOURCES.filter((s) => s.type === 'substack').length;
-const subreddits = SOURCES.filter((s) => s.type === 'reddit').length;
-const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => s.name);
 ---
 
 <BaseLayout
   title="Firehose: AI news for marketers and creatives | humAIn"
-  description="The AI stories that matter for marketing and creative work, gathered from our top sources, scored for freshness and curated by humAIn."
+  description="The AI stories that matter for marketing and creative work, gathered from our top sources, scored for freshness and impact, and curated by humAIn."
   extraJsonLd={[crumbs]}
 >
   <Nav />
   <main class="fh">
     <header class="fh-head wrap">
       <span class="eyebrow"><span class="tk"></span><span class="mono">Firehose</span></span>
-      <h1>AI news. <em>Human-curated.</em></h1>
+      <h1>AI news. <em>Human curated.</em></h1>
       <div class="fh-head-row">
         <p class="fh-lede">
-          The AI stories that matter for marketing and creative work, gathered from our top sources, scored for freshness and curated by humAIn.
+          The AI stories that matter for marketing and creative work, gathered from our top sources, scored for freshness and impact, and curated by humAIn.
         </p>
         <div class="fh-head-actions">
           <button class="btn btn-pop btn-green" type="button" data-open="submit"><span class="dot"></span>Submit a story</button>
@@ -131,16 +128,16 @@ const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => 
       <button type="button" class="fh-x" data-close aria-label="Close">✕</button>
     </div>
     <p>
-      Firehose is an AI news feed for marketing and creative people who want to stay sharp without wading through every
-      headline. It checks {SOURCES.length} sources every morning and scores what it finds for freshness and source
-      quality.
+      Firehose is an AI news feed for marketing, media and creative people who want to stay current without getting
+      overwhelmed by every headline. It checks a host of curated sources every morning and scores what it finds for
+      freshness, impact and source quality.
     </p>
     <dl class="fh-how">
-      <div><dt>Sources</dt><dd>{publications.join(', ')}, plus {newsletters} AI newsletters and {subreddits} subreddits.</dd></div>
-      <div><dt>Scoring</dt><dd>Each story gets a trending score from how recent it is, the source's tier, and whether other outlets are carrying the same story.</dd></div>
-      <div><dt>Filter</dt><dd>Every story is checked for AI relevance before it reaches the feed. The AI newsletters and AI subreddits skip the check.</dd></div>
+      <div><dt>Sources</dt><dd>Sources include: MIT Tech Review, Prof G Media, Platformer, Adweek, The Drum, Mumbrella, Marketing Dive, The Verge, Wired, AdNews, plus AI newsletters and subreddits.</dd></div>
+      <div><dt>Scoring</dt><dd>Each story gets a trending score based on recency, the source's tier, and whether other outlets are carrying the same story.</dd></div>
+      <div><dt>Filter</dt><dd>Every story is checked for relevance before it reaches the feed.</dd></div>
       <div><dt>◆ Gems</dt><dd>Stories picked by hand as essential reading.</dd></div>
-      <div><dt>✦ Why this matters</dt><dd>A short note on why a story is worth your time. Notes marked AI-drafted are written with Claude and checked against humAIn's voice before they appear.</dd></div>
+      <div><dt>✦ Why this matters</dt><dd>A short note on why a story is worth your time. Notes are AI-drafted summaries, written with Claude and developed with humAIn's editorial voice and rules.</dd></div>
       <div><dt>Submit</dt><dd>Send a link with the Submit button. Approved stories join the feed for a week and stay in the Submitted tab.</dd></div>
     </dl>
     <p class="fh-help">Firehose is part of <a href="/">humAIn</a>, the community and conference for marketers and creatives working through the AI shift.</p>
@@ -176,7 +173,7 @@ const publications = SOURCES.filter((s) => s.type === 'publication').map((s) => 
 
 <style is:global>
   .fh { --gem: #38bdf8; --submit: #34d399; --partner: #f59e0b; --hot: #ff6b35; padding-bottom: 80px; }
-  .fh em { font-style: normal; color: var(--hot); }
+  .fh em { font-style: normal; color: var(--pink); }
   .fh .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .fh-head { padding-top: 72px; }
   .fh-head h1 { font-family: var(--disp); font-weight: 800; font-size: clamp(44px, 7.4vw, 112px); line-height: .92; letter-spacing: -.03em; margin: 0; max-width: 14ch; text-wrap: balance; }

@@ -15,6 +15,8 @@ Who reads it: senior marketers, creative directors, agency leaders and in-house 
 
 How Cat sounds:
 - She writes as "we" and "us", for humAIn, never as "I", "me" or "my". "We'd want to see", not "I'd want to see".
+- She keeps sentences short, one idea each, so every one reads cleanly the first time through. No sentence needs a second read.
+- She avoids "get to" and "gets to" and uses the direct verb: "what does a marketing team design", not "what does a marketer get to design".
 - She prefers plain, direct wording to idiom: "is key", not "is the bit I'd circle"; "approves", not "gets to say yes".
 - She can close by asking the reader a direct question ("Can you change the bridge without the whole track starting again?"), or by telling them what to ask or check ("Before anyone installs it, ask what it can see and who approves"), as well as by wondering aloud.
 - She starts mid-thought, on the specific detail that caught her eye, and never restates the headline.
@@ -63,6 +65,7 @@ const PATTERNS: { why: string; re: RegExp }[] = [
   { why: 'uses a "not X, it\'s Y" set-up', re: /\bisn['’]t\s+(about\s+)?[^.?!]{1,60}[,;.]\s*(it'?s|it is)\b/i },
   { why: 'uses a "the question isn\'t" set-up', re: /\bthe (real )?(question|story|point|issue) (isn['’]t|is not)\b/i },
   { why: 'uses "not just X, but Y"', re: /\bnot (just|only|merely)\b[^.?!]{0,60}\bbut\b/i },
+  { why: 'uses "get to" rather than a direct verb', re: /\b(get|gets|got|getting)\s+to\b/i },
   { why: 'mentions the excerpt', re: /\b(excerpt|snippet)\b/i },
   { why: 'has an exclamation mark', re: /!/ },
   { why: 'has a hashtag', re: /(^|\s)#\w/ },

@@ -219,7 +219,7 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
   .fh-list { display: flex; flex-direction: column; gap: 14px; }
   .fh-empty { color: var(--ink-2); padding: 32px 0; }
   .fh-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
-  .fh-card.is-gem { border-color: color-mix(in srgb, var(--gem) 55%, transparent); }
+  .fh-card.is-gem { border-color: var(--gem); background: color-mix(in srgb, var(--gem) 9%, var(--panel)); box-shadow: inset 4px 0 0 var(--gem); }
   .fh-card.is-partner { border-color: color-mix(in srgb, var(--partner) 55%, transparent); }
   .fh-card.is-submitted { border-color: color-mix(in srgb, var(--submit) 45%, transparent); }
   .fh-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
@@ -248,7 +248,7 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
   .fh-tools button, .fh-mini { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; background: none; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 5px 9px; cursor: pointer; }
   .fh-tools button:hover, .fh-mini:hover { color: var(--ink); border-color: var(--ink); }
   .fh-tools button.on { color: #0b0908; background: var(--ink); }
-  .fh-tools button.gem.on { background: var(--gem); border-color: var(--gem); }
+  .fh-tools button.gem.on { background: var(--gem); border-color: var(--gem); color: #0b0908; font-weight: 700; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gem) 30%, transparent); }
   .fh-tools .score { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); align-self: center; margin-right: 6px; }
   .fh-queue-fields { display: grid; gap: 8px; margin-top: 12px; }
   .fh-queue-fields input, .fh-queue-fields select { background: var(--paper); border: 1px solid var(--line-2); color: var(--ink); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; }

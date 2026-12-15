@@ -549,11 +549,24 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
     return b;
   }
 
+  // Saving a Gem or an approval answers at once. The story's "Why this matters"
+  // note is asked for afterwards, because writing it can take several seconds.
+  async function toggleGem(id: string) {
+    const ok = await act({ action: 'gem', id });
+    const story = [...(feed?.items ?? []), ...(feed?.gems ?? [])].find((i) => i.id === id);
+    if (ok && cur?.notes.enabled && story?.isGem && !story.summary) act({ action: 'note-write', id }, 'Writing a note…');
+  }
+
+  async function approve(id: string, type: string, title: string) {
+    const ok = await act({ action: 'approve', id, type, title });
+    if (ok && cur?.notes.enabled) act({ action: 'note-write', id: `sub-${id}` }, 'Writing a note…');
+  }
+
   function tools(item: Item) {
     const isDraft = cur?.drafts.includes(item.id);
     const box = h('div', { class: 'fh-tools' }, h('span', { class: 'score' }, `Score ${item.score}`));
     box.append(
-      btn('◆ Gem', () => act({ action: 'gem', id: item.id }), `gem${item.isGem ? ' on' : ''}`, item.isGem ? 'Remove from Gems' : 'Make this a Gem'),
+      btn('◆ Gem', () => toggleGem(item.id), `gem${item.isGem ? ' on' : ''}`, item.isGem ? 'Remove from Gems' : 'Make this a Gem'),
       btn('▲', () => act({ action: 'weight', id: item.id, dir: 1 }), item.weight === 1 ? 'on' : '', 'Weight up'),
       btn('▼', () => act({ action: 'weight', id: item.id, dir: -1 }), item.weight === -1 ? 'on' : '', 'Weight down'),
       btn('Hide', () => act({ action: 'hide', id: item.id }), '', 'Hide this story'),
@@ -583,7 +596,7 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
     el.append(h('div', { class: 'fh-queue-fields' }, title, type));
     const box = h('div', { class: 'fh-tools' });
     box.append(
-      btn('Approve', () => act({ action: 'approve', id: q.id, type: type.value, title: title.value })),
+      btn('Approve', () => approve(q.id, type.value, title.value)),
       btn('Reject', () => act({ action: 'reject', id: q.id })),
     );
     el.append(box);

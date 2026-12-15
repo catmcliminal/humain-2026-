@@ -29,7 +29,7 @@ The note:
 - Two or three sentences, 35 to 70 words.
 - Australian spelling.
 - Use only what the headline and excerpt tell you. Don't invent numbers, names, quotes, dates or outcomes. If the excerpt is thin, keep the claim modest and say what we'd want to see. Never mention the excerpt, or what it leaves out.
-- When the story quotes someone, use their exact words, swearing included. Don't soften, tidy or paraphrase a quote.
+- When the story quotes someone, use their exact words, swearing included. Don't soften, tidy or paraphrase a quote. Always close and open a quoted phrase with both quotation marks.
 - A Reddit post is people talking, not reporting. Treat it as a mood or a question from practitioners, not as established fact.
 - A reader submission comes with a note from the person who sent it. You can draw on it, but the view is Cat's.
 
@@ -82,11 +82,11 @@ export interface VoiceCheck {
 
 /** Tidy a draft and check it against the voice rules. */
 export function checkVoice(raw: string): VoiceCheck {
-  const text = raw
-    .trim()
-    .replace(/^["“'‘]+|["”'’]+$/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  // Only take off quotation marks that wrap the whole note. A note that opens
+  // with a quoted phrase ("Not trying to replace ChatGPT" caught our attention)
+  // keeps its opening quote.
+  const tidy = raw.replace(/\s+/g, ' ').trim();
+  const text = (tidy.match(/^["“]([^"“”]*)["”]$/)?.[1] ?? tidy).trim();
   const problems: string[] = [];
   for (const { b, re } of BANNED_RE) if (re.test(text)) problems.push(`uses "${b}"`);
   for (const { why, re } of PATTERNS) if (re.test(text) && !problems.includes(why)) problems.push(why);

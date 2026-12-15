@@ -69,16 +69,6 @@ export const GET: APIRoute = async ({ cookies }) => {
   return json(await curatorView());
 };
 
-/** Write one story's note now, within the request's time, if notes are on and it has none. */
-async function noteNow(id: string): Promise<void> {
-  if (!summaryConfig().key) return;
-  try {
-    await writeDueSummaries(Date.now() + 8000, { onlyIds: [id], reserveMs: 0 });
-  } catch {
-    /* the next refresh picks it up */
-  }
-}
-
 export const POST: APIRoute = async ({ request, cookies, url }) => {
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== url.host) return json({ error: 'Bad origin' }, 403);
@@ -125,7 +115,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
     case 'gem': {
       const { item, feedItem } = await findStory(id);
       if (!item && !feedItem) return json({ error: 'That story isn’t in the feed any more.' }, 404);
-      const { result: added } = await mutate('curation', (cur) => {
+      await mutate('curation', (cur) => {
         if (cur.gems[id]) {
           delete cur.gems[id];
           return { replace: cur, result: false };
@@ -146,8 +136,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
           };
         return true;
       });
-      // A new Gem gets its note straight away when there's time; otherwise the next refresh writes it.
-      if (added) await noteNow(id);
+      // The page asks for the new Gem's note in a second request, so this one answers at once.
       break;
     }
     case 'hide': {
@@ -192,7 +181,6 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
         return true;
       });
       if (!found) return json({ error: 'That submission has gone.' }, 404);
-      if (action === 'approve') await noteNow(`sub-${id}`);
       break;
     }
     case 'note-approve':

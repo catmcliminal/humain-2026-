@@ -90,7 +90,7 @@ export const POST: APIRoute = async ({ request, cookies, url }) => {
       return null;
     });
     if (result) return json({ error: result }, 429);
-    return json({ ok: true });
+    return json({ ok: true, queued: true });
   } catch {
     return json({ error: 'Something went wrong. Please try again.' }, 500);
   }

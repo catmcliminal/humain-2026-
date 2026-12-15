@@ -49,6 +49,8 @@ export const SOURCES: Source[] = [
 export const TOPICS: Topic[] = [
   { id: 'all',               label: 'All',              keywords: [] },
   { id: 'ai-models',         label: 'AI Models',        keywords: ['gpt', 'claude', 'gemini', 'llm', 'large language model', 'openai', 'anthropic', 'mistral', 'llama', 'deepseek', 'foundation model', 'chatgpt', 'copilot', 'grok', 'model release', 'benchmark'] },
+  { id: 'personal-agents',    label: 'Personal Agents',  keywords: ['personal agent', 'personal assistant', 'ai agent', 'agents', 'agentic', 'assistant', 'agent mode', 'computer use', 'siri', 'alexa'] },
+  { id: 'agentic-commerce',  label: 'Agentic Commerce', keywords: ['agentic commerce', 'agentic checkout', 'shopping agent', 'shopping assistant', 'ai shopping', 'checkout', 'commerce', 'ecommerce', 'e-commerce', 'retail', 'shopping', 'payments', 'stripe', 'shopify', 'paypal', 'mastercard'] },
   { id: 'ai-marketing',      label: 'AI & Marketing',   keywords: ['marketing', 'advertising', 'brand', 'campaign', 'agency', 'media buy', 'programmatic', 'adtech', 'martech', 'content marketing', 'personalisation', 'personalization', 'audience', 'consumer', 'ad creative'] },
   { id: 'creative-ai',       label: 'Creative x AI',    keywords: ['creative', 'design', 'art', 'image generation', 'midjourney', 'stable diffusion', 'dall-e', 'music', 'video generation', 'generative art', 'creativity', 'adobe', 'figma', 'visual', 'filmmaker', 'writer', 'artist'] },
   { id: 'ai-infrastructure', label: 'AI Infrastructure',keywords: ['infrastructure', 'compute', 'gpu', 'chip', 'nvidia', 'data center', 'cloud', 'training', 'inference', 'hardware', 'semiconductor', 'vector database', 'mlops', 'deployment', 'open source'] },

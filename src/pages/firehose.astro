@@ -14,6 +14,8 @@ import { SITE } from '../config';
 import { breadcrumbJsonLd } from '../utils/breadcrumbs';
 import { TOPICS, REFRESH_LABEL } from '../data/firehose';
 
+// The same public Web3Forms key the contact form uses, for new-submission alerts.
+const alertKey = import.meta.env.WEB3FORMS_ACCESS_KEY ?? '';
 const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]);
 ---
 
@@ -99,7 +101,7 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
   <Footer />
 
   <dialog class="fh-dialog" data-dialog="submit" aria-labelledby="fh-submit-h">
-    <form method="dialog" class="fh-form" data-submit-form novalidate>
+    <form method="dialog" class="fh-form" data-submit-form data-alert-key={alertKey} novalidate>
       <div class="fh-dialog-head">
         <h2 id="fh-submit-h">Submit a story</h2>
         <button type="button" class="fh-x" data-close aria-label="Close">✕</button>
@@ -137,7 +139,7 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
       <div><dt>Scoring</dt><dd>Each story gets a trending score based on recency, the source's tier, and whether other outlets are carrying the same story.</dd></div>
       <div><dt>Filter</dt><dd>Every story is checked for relevance before it reaches the feed.</dd></div>
       <div><dt>◆ Gems</dt><dd>Stories picked by hand as essential reading.</dd></div>
-      <div><dt>✦ Why this matters</dt><dd>A short note on why a story is worth your time. Notes are AI-drafted summaries, written with Claude and developed with humAIn's editorial voice and rules.</dd></div>
+      <div><dt>✦ Why this matters</dt><dd>A short note on why a story is worth your time. Notes are AI-drafted summaries, written with Claude and developed with humAIn's editorial voice and rules. They're checked by a live human before they're published.</dd></div>
       <div><dt>Submit</dt><dd>Send a link with the Submit button. Approved stories join the feed for a week and stay in the Submitted tab.</dd></div>
     </dl>
     <p class="fh-help">Firehose is part of <a href="/">humAIn</a>, the community and conference for marketers and creatives working through the AI shift.</p>
@@ -745,10 +747,33 @@ const crumbs = breadcrumbJsonLd([{ name: 'Firehose', url: `${SITE}/firehose/` }]
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) return formMsg(submitForm, data.error ?? 'That didn’t send. Please try again.', true);
+    if (data.queued) sendAlert(fd);
     submitForm.reset();
     formMsg(submitForm, 'Thanks. It’s in the review queue.');
     if (cur) load();
   });
+
+  // Emails the curator that something is waiting. It goes from the browser
+  // because Web3Forms' free plan doesn't take server requests. If it fails,
+  // the story is still in the queue.
+  function sendAlert(fd: FormData) {
+    const key = submitForm.dataset.alertKey;
+    if (!key) return;
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: key,
+        subject: 'Firehose: a story is waiting for review',
+        from_name: 'humAIn Firehose',
+        link: String(fd.get('url') ?? ''),
+        headline: String(fd.get('title') ?? ''),
+        why: String(fd.get('note') ?? ''),
+        review_it: `${location.origin}/firehose/`,
+      }),
+    }).catch(() => {});
+  }
 
   const loginForm = $<HTMLFormElement>('[data-login-form]')!;
   loginForm.addEventListener('submit', async (e) => {

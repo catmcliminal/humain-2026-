@@ -7,10 +7,11 @@ import { TICKET_URL } from '../config';
  * both together.
  */
 const tickets = [
-  { name: 'Conference only', price: '$495', when: 'Conference day, Thursday 21 October 2027.' },
+  { name: 'Conference only', price: '$495', color: 'var(--blue)', when: 'Conference day, Thursday 21 October 2027.' },
   {
     name: 'Conference + workshops',
     price: '$695',
+    color: 'var(--pink)',
     when: 'Workshops Wednesday 20 October and conference Thursday 21 October 2027.',
   },
 ];
@@ -26,9 +27,12 @@ const tickets = [
       <ul class="std-tickets">
         {tickets.map((t) => (
           <li>
-            <h3>Super early bird: {t.name}</h3>
-            <p class="std-price">{t.price} <span>+ GST</span></p>
-            <p>{t.when}</p>
+            <a class="std-card" href={TICKET_URL} target="_blank" rel="noopener" style={`--tier:${t.color}`}>
+              <h3>Super early bird: {t.name}</h3>
+              <p class="std-price">{t.price} <span>+ GST</span></p>
+              <p>{t.when}</p>
+              <span class="btn std-btn">Get tickets →</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -40,7 +44,6 @@ const tickets = [
         If you can't attend, you're welcome to transfer your ticket to a colleague.
         <a href="/terms">Terms and Conditions</a>
       </p>
-      <a class="btn std-btn" href={TICKET_URL} target="_blank" rel="noopener">Get tickets →</a>
     </div>
   </div>
 </section>
@@ -78,10 +81,21 @@ const tickets = [
     margin-top: 24px;
     padding: 0;
   }
-  .std-tickets li {
+  .std-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     border: 1px solid var(--line-2);
+    border-top: 6px solid var(--tier);
     border-radius: 16px;
     padding: 22px 24px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .std-card:hover,
+  .std-card:focus-visible {
+    border-color: var(--tier);
   }
   .std-tickets h3 {
     font-family: var(--disp);
@@ -107,7 +121,14 @@ const tickets = [
     text-decoration: underline;
   }
   .std-btn {
-    margin-top: 20px;
+    align-self: flex-start;
+    margin-top: auto;
+    background: var(--tier);
+    border-color: var(--tier);
+    color: #fff;
+  }
+  .std-card p:not(.std-price) {
+    margin-bottom: 20px;
   }
   @media (max-width: 760px) {
     .std-tickets {

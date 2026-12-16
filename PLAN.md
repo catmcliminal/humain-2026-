@@ -954,3 +954,8 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   conference at The Collider; Terms moved to 2027 and tickets non-refundable.
   News draft venue wording matches. **Open:** no ticket offers in the Event
   markup yet.
+
+- 2026-12-17 — **Firehose notes made plainer** (Cat, branch `firehose-plainer-notes`).
+  No rounded-off closing line, no "we'd ask" or "we'd want to see" (the checker
+  now rejects these), direct statements, 30 to 60 words. Cat's before and after
+  edit is in the prompt. Applies to notes written after it is merged.

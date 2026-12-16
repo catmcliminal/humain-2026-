@@ -943,3 +943,14 @@ lockfile before the build would run; `package-lock.json` was left untouched.
 
 - 2026-12-11: Added a "What is humAIn Labs?" FAQ entry (monthly series at Stone & Chalk, next one February 2027), from Cat's own description.
 - 2026-12-14: Added a "Speaking" group of six FAQ entries (Cat's wording): independent speakers, pitch deadline 29 July 2027, pitch video, payment, recordings, how to pitch. Reworded the partners, speakers, programme and workshops pages so 2026 reads as past.
+
+- 2026-12-17 — **2027 super early bird on sale (branch `ctrl-shift-tickets`, not yet merged).**
+  `TICKET_URL` now points at Ticket Tailor (the Humanitix page returns 404).
+  Homepage save-the-date band, two ticket FAQs and the /faq facts line say
+  tickets are on sale ($495 conference, $695 both days, plus GST). CTRL SHIFT
+  media release added as a News entry with `draft: true`. Merge when the
+  release goes out. Per Cat: super early birds capped at 25 in total (set on the Ticket Tailor
+  event; raise it before releasing further tickets); workshops at Tech Central,
+  conference at The Collider; Terms moved to 2027 and tickets non-refundable.
+  News draft venue wording matches. **Open:** no ticket offers in the Event
+  markup yet.

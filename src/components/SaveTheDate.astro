@@ -1,8 +1,19 @@
 ---
+import { TICKET_URL } from '../config';
 /**
  * Save-the-date band for the next edition, directly under the hero.
  * Wording is supplied by the organisers — edit it here.
+ * Ticket names, prices and conditions match the Ticket Tailor listing; change
+ * both together.
  */
+const tickets = [
+  { name: 'Conference only', price: '$495', when: 'Conference day, Thursday 21 October 2027.' },
+  {
+    name: 'Conference + workshops',
+    price: '$695',
+    when: 'Workshops Wednesday 20 October and conference Thursday 21 October 2027.',
+  },
+];
 ---
 
 <section id="save-the-date" style="padding-top:0">
@@ -11,7 +22,25 @@
       <h2 class="std-h">humAIn 2027:</h2>
       <p class="std-meta">Conference - October 21 2027.</p>
       <p class="std-meta">Tech Central, 477 Pitt Street.</p>
-      <p class="std-note"><b>Save the date.</b> Super early bird tickets on sale soon.</p>
+      <p class="std-note"><b>Save the date.</b> Super early bird tickets are now on sale.</p>
+      <ul class="std-tickets">
+        {tickets.map((t) => (
+          <li>
+            <h3>Super early bird: {t.name}</h3>
+            <p class="std-price">{t.price} <span>+ GST</span></p>
+            <p>{t.when}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="std-terms">
+        Super early bird tickets - limited availability
+      </p>
+      <p class="std-terms">
+        Tickets are non-refundable, except in serious circumstances, which we'll consider case by case.
+        If you can't attend, you're welcome to transfer your ticket to a colleague.
+        <a href="/terms">Terms and Conditions</a>
+      </p>
+      <a class="btn std-btn" href={TICKET_URL} target="_blank" rel="noopener">Get tickets →</a>
     </div>
   </div>
 </section>
@@ -41,7 +70,49 @@
     margin-top: 32px;
     font-size: clamp(16px, 1.6vw, 20px);
   }
+  .std-tickets {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 0;
+  }
+  .std-tickets li {
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    padding: 22px 24px;
+  }
+  .std-tickets h3 {
+    font-family: var(--disp);
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .std-price {
+    font-family: var(--disp);
+    font-weight: 800;
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 8px 0;
+  }
+  .std-price span {
+    font-size: 16px;
+    opacity: 0.7;
+  }
+  .std-terms {
+    margin-top: 16px;
+    max-width: 70ch;
+    font-size: 15px;
+  }
+  .std-terms a {
+    text-decoration: underline;
+  }
+  .std-btn {
+    margin-top: 20px;
+  }
   @media (max-width: 760px) {
+    .std-tickets {
+      grid-template-columns: 1fr;
+    }
     .std {
       padding: 32px 24px;
     }

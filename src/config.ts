@@ -1,13 +1,11 @@
 /**
  * Site-wide configuration constants.
  *
- * TICKET_URL — the off-site ticketing page (e.g. Humanitix / Eventbrite).
- * Not finalised yet, so it currently points at the on-page pricing section
- * (#conference). When the real URL is known, set it here (a full https://…
- * link) and every "Get tickets" / "Secure your seat" CTA across the site
+ * TICKET_URL — the off-site ticketing page (Ticket Tailor).
+ * If it moves, set the new full https://… link here and every "Get tickets" / "Secure your seat" CTA across the site
  * updates at once and opens off-site in a new tab.
  */
-export const TICKET_URL = 'https://events.humanitix.com/humain/tickets';
+export const TICKET_URL = 'https://buytickets.at/humainmedia/2588907';
 
 /**
  * Deadline note shown beside every ticket CTA on the site (see

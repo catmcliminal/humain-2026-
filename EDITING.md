@@ -114,7 +114,7 @@ The homepage shows a selection of content — it doesn't show everything. Use th
 ## Ticketing
 
 The "Get tickets" buttons across the site all point to:
-`https://events.humanitix.com/humain/tickets`
+`https://buytickets.at/humainmedia/2588907`
 
 If the ticketing URL changes, ask your developer to update `TICKET_URL` in `src/config.ts` — one change updates every button at once.
 

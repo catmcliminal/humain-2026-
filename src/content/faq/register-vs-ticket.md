@@ -4,4 +4,4 @@ category: Tickets
 order: 11
 ---
 
-No. Registering puts you on the list to hear when tickets go on sale. It doesn't reserve a place or commit you to buying a ticket.
+No. Registering doesn't reserve a place or commit you to buying a ticket. To book a place, [buy a ticket](https://buytickets.at/humainmedia/2588907).

@@ -52,9 +52,8 @@ const performer =
 
 // 2027 dates as given by the organisers: workshops and masterclasses on 20
 // October 2027, flagship conference on 21 October at The Collider, Tech
-// Central. The workshop venue and all times are not set yet, so dates carry no
-// times, the workshop day has no location, and there are no ticket offers
-// until 2027 tickets and prices are on sale.
+// Central. Times are not listed yet, so dates carry no times. Ticket offers are
+// not listed here yet.
 const eventJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -82,6 +81,7 @@ const eventJsonLd = {
       endDate: '2027-10-20',
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: 'Tech Central', address: { '@type': 'PostalAddress', addressLocality: 'Sydney', addressRegion: 'NSW', addressCountry: 'AU' } },
       organizer: { '@type': 'Organization', name: 'humAIn', url: SITE },
     },
     {

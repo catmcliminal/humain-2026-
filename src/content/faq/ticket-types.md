@@ -4,4 +4,4 @@ category: Tickets
 order: 10
 ---
 
-Not yet. Super early bird tickets go on sale soon. Prices, pass types and team rates for 2027 will be published here once they're confirmed. To hear when tickets go on sale, [register for humAIn 2027](/#subscribe) on the homepage.
+Yes. Super early bird tickets are on sale now: conference only (21 October) is $495, and conference plus workshops (20 and 21 October) is $695, both plus GST. A limited number are available. [Get tickets](https://buytickets.at/humainmedia/2588907).

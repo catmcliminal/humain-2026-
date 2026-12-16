@@ -1,4 +1,5 @@
 ---
+import { TICKET_URL } from '../config';
 /**
  * Save-the-date band for the next edition, directly under the hero.
  * Wording is supplied by the organisers — edit it here.
@@ -11,7 +12,8 @@
       <h2 class="std-h">humAIn 2027:</h2>
       <p class="std-meta">Conference - October 21 2027.</p>
       <p class="std-meta">Tech Central, 477 Pitt Street.</p>
-      <p class="std-note"><b>Save the date.</b> Super early bird tickets on sale soon.</p>
+      <p class="std-note"><b>Save the date.</b> Super early bird tickets are now on sale.</p>
+      <a class="btn std-btn" href={TICKET_URL} target="_blank" rel="noopener">Get tickets →</a>
     </div>
   </div>
 </section>
@@ -40,6 +42,9 @@
   .std-note {
     margin-top: 32px;
     font-size: clamp(16px, 1.6vw, 20px);
+  }
+  .std-btn {
+    margin-top: 20px;
   }
   @media (max-width: 760px) {
     .std {

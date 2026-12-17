@@ -959,3 +959,10 @@ lockfile before the build would run; `package-lock.json` was left untouched.
   No rounded-off closing line, no "we'd ask" or "we'd want to see" (the checker
   now rejects these), direct statements, 30 to 60 words. Cat's before and after
   edit is in the prompt. Applies to notes written after it is merged.
+
+- 2026-12-17 — **Homepage Expressions of Interest and hero tidy** (Cat, branch
+  `ticket-notes-full-width`). The Register form is now "Expressions of Interest
+  for humAIn" with Register / Submit a session idea / Partner with us / Suggest a
+  speaker or topic, plus an optional message; the choice is the email subject.
+  Hero logo centred on the conference detail, two intro paragraphs joined, ticket
+  notes full width.

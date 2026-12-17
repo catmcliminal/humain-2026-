@@ -28,7 +28,6 @@ const featuredSpeakerCompanies = [
     <p class="hero-sub rv">
       Artificial intelligence is fundamentally changing how consumers find information, how customers make
       decisions, how brands compete for attention, and how businesses create and capture value.
-      <br /><br />
       From the growing influence of AI intermediaries on what we read, watch, believe, and buy, to AI-enabled
       cyberattacks on brand infrastructure and the erosion of trust in digital interactions, the balance of power is
       shifting.
@@ -50,13 +49,13 @@ const featuredSpeakerCompanies = [
             <p>Case studies, demos, debate, and round tables. Build AI skills and products at masterclasses and workshops.</p>
           </div>
         </div>
-        <div class="hero-cta">
-          <a href="/programme" class="btn ghost">Explore the 2026 programme →</a>
-        </div>
       </div>
       <div class="hero-mark rv">
         <img src="/images/humain-waveform-v2.png" alt="humAIn 2027 AI conference, Sydney" width="1016" height="456" />
       </div>
+    </div>
+    <div class="hero-cta">
+      <a href="/programme" class="btn ghost">Explore the 2026 programme →</a>
     </div>
   </div>
   <PulseBand class="hero-pulse" h={150} />
@@ -98,9 +97,15 @@ const featuredSpeakerCompanies = [
     line-height: 1.08;
     letter-spacing: -0.015em;
   }
+  /* Centres the logo on the conference detail beside it. */
+  .hero-grid {
+    align-items: center;
+  }
+  .hero-mark {
+    align-self: center;
+  }
   .hero-days {
     max-width: 46ch;
-    margin-top: 26px;
     display: grid;
     gap: 18px;
   }
